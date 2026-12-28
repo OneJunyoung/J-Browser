@@ -37,36 +37,47 @@ Chromium으로 만든 Windows용 무료 브라우저입니다. Codex, Grok, Anti
 
 ## 설치
 
-1. [Releases](https://github.com/OneJunyoung/J-Browser/releases)에서 `JBrowser-159.0.8154.113-win-x64.zip`을 받습니다.
-2. zip의 압축을 풉니다. 안에 있는 `JBrowser-App` 폴더를 계속 둘 곳(예: `C:\Apps`나 다른 드라이브)으로 옮깁니다. `Program Files`(자동 업데이트가 안 됩니다), `%LOCALAPPDATA%\J Browser`(북마크와 로그인이 있는 폴더입니다), OneDrive가 백업하는 폴더에는 두지 마세요.
-3. `Start-JBrowser.cmd`를 엽니다. **새 폴더를 만들거나 옮길 때마다 한 번은 꼭 이 파일로 여세요.** 뜻으로 찾기에 필요한 폴더 읽기 권한을 넣습니다.
+1. **[JBrowser-Setup.exe](https://github.com/OneJunyoung/J-Browser/releases/latest/download/JBrowser-Setup.exe)** 하나만 받습니다. 브라우저 전체가 들어 있고, 설치하는 동안 따로 받는 것은 없습니다.
+2. 받은 파일을 열고 "설치"를 누릅니다. 관리자 권한은 필요 없습니다.
+3. "J Browser 열기"를 누르거나, 바탕 화면 또는 시작 메뉴의 J Browser로 엽니다.
 
-이 파일에는 코드 서명이 없습니다. 그래서 Windows가 "알 수 없는 게시자" 경고를 보여 줍니다. 받은 파일이 올린 파일과 같은지 확인하려면 PowerShell에서 아래 값을 `SHA256SUMS.txt`와 비교하세요.
+내 계정에만 설치됩니다(`%LOCALAPPDATA%\Programs\JBrowser-App`). 자동 업데이트도 함께 켜집니다(전에 직접 껐다면 꺼 둔 그대로입니다).
+
+이 파일에는 코드 서명이 없습니다. 그래서 Windows가 "알 수 없는 게시자" 경고를 보여 줍니다. "추가 정보"를 누르면 "실행" 단추가 나옵니다. 받은 파일이 올린 파일과 같은지 확인하려면 PowerShell에서 아래 값을 `SHA256SUMS.txt`와 비교하세요.
 
 ```powershell
-Get-FileHash .\JBrowser-159.0.8154.113-win-x64.zip
+Get-FileHash .\JBrowser-Setup.exe
 ```
 
 Windows의 스마트 앱 컨트롤이 켜져 있는 PC에서는 서명이 없는 앱이 막힐 수 있습니다. 이 앱 하나만 허용하는 방법은 없습니다. J Browser 때문에 보안 기능을 끄지는 마세요.
 
 ## 업데이트
 
-`Start-JBrowser.cmd`로 한 번 열면 자동 업데이트가 켜집니다. 3시간마다 GitHub에서 새 버전을 찾고, 있으면 받아서 서명과 파일을 확인하고 이 PC에서 켜지는지 시험합니다. 종량제 연결에서는 받지 않습니다.
+설치하면 자동 업데이트가 켜집니다. 3시간마다 GitHub에서 새 버전을 찾고, 있으면 받아서 서명과 파일을 확인하고 이 PC에서 켜지는지 시험합니다. 종량제 연결에서는 받지 않습니다.
 
 - 켜져 있는 브라우저를 끄지 않습니다. 새 버전이 준비되면 Windows 알림이 뜨고(그대로 두면 일주일에 한 번), 트레이 아이콘의 메뉴에서 **완전히 종료**를 누르면 바뀝니다. 탭, 북마크, 로그인은 그대로입니다.
 - 시작 메뉴의 **J Browser 업데이트**에서 지금 확인하거나, 끄거나, 다시 켤 수 있습니다. 꺼 둔 채로 **지금 확인**을 누르면 새 버전을 받아 두기만 합니다. J Browser를 완전히 종료한 뒤 한 번 더 누르면 바뀝니다.
 - 바로 전 버전은 프로그램 폴더 옆에 `JBrowser-App.old`로 남습니다. 다음 업데이트 때 지워집니다.
 - 서명된 새 버전만 설치합니다. 그래도 이 저장소의 Watch에서 Releases를 고르면 새 버전 소식을 받습니다.
-- 프로그램 폴더를 다른 곳으로 옮기면 `Start-JBrowser.cmd`로 한 번 다시 여세요.
 
-손으로 바꾸려면 J Browser를 완전히 종료하고, `JBrowser-App` 폴더를 새 버전의 것으로 바꾼 뒤, `Start-JBrowser.cmd`로 한 번 엽니다. AI를 연결했다면 `chrome://jbrowser-agent`에서 "새 버전이 필요함"이 보일 때 "업데이트"를 누릅니다. 자동 업데이트는 이것까지 합니다.
+설치 파일로 설치했다면, 손으로 바꿀 때도 J Browser를 완전히 종료하고 새 버전의 `JBrowser-Setup.exe`를 엽니다. 같은 자리에 바꿔 넣고, 북마크와 로그인은 그대로 둡니다. 파일이 망가졌을 때 고치는 방법도 같습니다. AI를 연결했다면 `chrome://jbrowser-agent`에서 "새 버전이 필요함"이 보일 때 "업데이트"를 누릅니다. 자동 업데이트는 이것까지 합니다.
 
 **`%LOCALAPPDATA%\J Browser` 폴더는 지우지 마세요.** 북마크, 비밀번호, 로그인이 거기에 있습니다. `User Data`라는 폴더가 안에 보이면 지우면 안 되는 폴더입니다.
+
+## zip으로 쓰기
+
+다른 폴더나 드라이브에 두고 싶을 때만 쓰세요. [Releases](https://github.com/OneJunyoung/J-Browser/releases)의 `JBrowser-159.0.8154.113-win-x64.zip`은 자동 업데이트도 받는 파일입니다.
+
+- 압축을 풀고 `JBrowser-App` 폴더를 계속 둘 곳(예: `C:\Apps`)으로 옮긴 뒤 `Start-JBrowser.cmd`를 엽니다. **새 폴더를 만들거나 옮길 때마다 한 번은 꼭 이 파일로 여세요.** 뜻으로 찾기에 필요한 폴더 읽기 권한을 넣고 자동 업데이트를 켭니다.
+- `Program Files`(자동 업데이트가 안 됩니다), `%LOCALAPPDATA%\J Browser`(북마크와 로그인이 있는 폴더입니다), OneDrive가 백업하는 폴더에는 두지 마세요.
+- 손으로 바꾸려면 J Browser를 완전히 종료하고, `JBrowser-App` 폴더를 새 zip의 것으로 바꾼 뒤, `Start-JBrowser.cmd`로 한 번 엽니다.
+- 지울 때는 `JBrowser-App` 폴더를 직접 지웁니다. 자동 업데이트가 켜져 있으면 업데이트 예약과 `JBrowser-App.old`는 몇 시간 안에 스스로 지워집니다. 꺼 두었다면 `JBrowser-App.old`도 직접 지웁니다.
+- 설치 파일로 바꾸려면 설치한 뒤 zip으로 푼 폴더를 지웁니다. 북마크와 로그인은 같은 것을 씁니다.
 
 ## 지우기
 
 1. AI를 연결했다면 사용법의 "내 AI에 스킬 넣기"에서 "빼기"를 먼저 누릅니다. 평소 쓰는 AI의 설정에서 J Browser 항목이 빠집니다. Claude API 키를 넣었다면 "AI 연결"의 키 화면에서 "키 지우기"도 누릅니다.
-2. J Browser를 완전히 종료하고 프로그램 폴더 `JBrowser-App`를 지웁니다. 자동 업데이트가 켜져 있으면 업데이트 예약과 `JBrowser-App.old`는 몇 시간 안에 스스로 지워집니다. 꺼 두었다면 `JBrowser-App.old`도 직접 지웁니다.
+2. J Browser를 완전히 종료하고, Windows 설정의 "앱 > 설치된 앱"에서 J Browser를 제거합니다. 프로그램, 바로 가기, 업데이트 예약이 함께 지워집니다.
 
 북마크, 비밀번호, 로그인까지 지우는 방법은 개인정보 안내(PRIVACY 파일)에 있습니다.
 
